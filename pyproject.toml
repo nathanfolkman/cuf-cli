@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cuf-cli"
+version = "0.1.0"
+description = "CUF Health portal CLI"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx",
+    "playwright",
+    "pdfplumber",
+    "ollama",
+    "pymupdf",
+    "python-dotenv",
+]
+
+[project.scripts]
+cuf = "cuf_cli:main"
+
+[tool.hatch.build.targets.wheel]
+include = ["cuf_cli.py", "cuf_client.py"]
